@@ -18,6 +18,7 @@ export class ContextRegistryImpl {
       WorkerType.GENERATION,
       WorkerType.REFACTORING,
       WorkerType.VERIFICATION,
+      WorkerType.ORCHESTRATOR,
       WorkerType.DEFAULT,
     ];
 

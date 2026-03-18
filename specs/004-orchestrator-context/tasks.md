@@ -44,10 +44,10 @@ Phase 1 (Setup) → Phase 2 (Integration) → Phase 3 (Validation)
 - Type system compiles without errors
 - No breaking changes to existing types
 
-- [ ] T001 Add ORCHESTRATOR to WorkerType enum in src/shared/types.ts
-- [ ] T002 [P] Update WorkerType usage in src/shared/config.ts to include ORCHESTRATOR
-- [ ] T003 Export ORCHESTRATOR type from src/context/index.ts
-- [ ] T004 [P] Add ORCHESTRATOR to routing matrix type definitions in src/shared/types.ts
+- [x] T001 Add ORCHESTRATOR to WorkerType enum in src/shared/types.ts
+- [x] T002 [P] Update WorkerType usage in src/shared/config.ts to include ORCHESTRATOR
+- [x] T003 Export ORCHESTRATOR type from src/context/index.ts
+- [x] T004 [P] Add ORCHESTRATOR to routing matrix type definitions in src/shared/types.ts
 
 ---
 
@@ -62,11 +62,11 @@ Phase 1 (Setup) → Phase 2 (Integration) → Phase 3 (Validation)
 - ContextInjector can inject ORCHESTRATOR context
 - Docker container includes ORCHESTRATOR.md at /app/context/
 
-- [ ] T005 [US1] Verify ORCHESTRATOR.md exists at src/context/ORCHESTRATOR.md
-- [ ] T006 [US1] [P] Test ContextRegistry loads ORCHESTRATOR.md successfully
-- [ ] T007 [US1] [P] Verify ContextInjector.inject() works with WorkerType.ORCHESTRATOR
-- [ ] T008 [US1] Test docker-compose.yml copies ORCHESTRATOR.md to /app/context/
-- [ ] T009 [US2] Update routing matrix config type to include ORCHESTRATOR tasks in src/shared/config.ts
+- [x] T005 [US1] Verify ORCHESTRATOR.md exists at src/context/ORCHESTRATOR.md
+- [x] T006 [US1] [P] Test ContextRegistry loads ORCHESTRATOR.md successfully
+- [x] T007 [US1] [P] Verify ContextInjector.inject() works with WorkerType.ORCHESTRATOR
+- [x] T008 [US1] Test docker-compose.yml copies ORCHESTRATOR.md to /app/context/
+- [x] T009 [US2] Update routing matrix config type to include ORCHESTRATOR tasks in src/shared/config.ts
 
 ---
 
@@ -81,11 +81,11 @@ Phase 1 (Setup) → Phase 2 (Integration) → Phase 3 (Validation)
 - All context files load successfully
 - Integration tests pass
 
-- [ ] T010 [P] Test: Verify ORCHESTRATOR context injection latency <100ms
-- [ ] T011 Test: Run ORCHESTRATOR task and verify context appears in system prompt
-- [ ] T012 [P] Verify ORCHESTRATOR.md file size <50KB
-- [ ] T013 Create integration test: Full orchestrator context loading flow
-- [ ] T014 Update documentation: Add ORCHESTRATOR to context README
+- [x] T010 [P] Test: Verify ORCHESTRATOR context injection latency <100ms
+- [x] T011 Test: Run ORCHESTRATOR task and verify context appears in system prompt
+- [x] T012 [P] Verify ORCHESTRATOR.md file size <50KB
+- [x] T013 Create integration test: Full orchestrator context loading flow
+- [x] T014 Update documentation: Add ORCHESTRATOR to context README
 
 ---
 

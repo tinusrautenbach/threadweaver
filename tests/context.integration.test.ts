@@ -20,7 +20,7 @@ describe("Context System Integration", () => {
   describe("ContextRegistry", () => {
     it("should load all context files", () => {
       const contexts = registry.getAllContexts();
-      expect(contexts.length).toBe(5);
+      expect(contexts.length).toBe(6);
     });
 
     it("should have ANALYSIS context", () => {
@@ -41,6 +41,10 @@ describe("Context System Integration", () => {
 
     it("should have DEFAULT context", () => {
       expect(registry.hasContext(WorkerType.DEFAULT)).toBe(true);
+    });
+
+    it("should have ORCHESTRATOR context", () => {
+      expect(registry.hasContext(WorkerType.ORCHESTRATOR)).toBe(true);
     });
 
     it("should return context content", () => {
@@ -85,6 +89,13 @@ describe("Context System Integration", () => {
       const injected = injector.inject(WorkerType.VERIFICATION, basePrompt);
       expect(injected.length).toBeGreaterThan(basePrompt.length);
       expect(injected.startsWith("# VERIFICATION")).toBe(true);
+    });
+
+    it("should inject ORCHESTRATOR context", () => {
+      const basePrompt = "Route this task";
+      const injected = injector.inject(WorkerType.ORCHESTRATOR, basePrompt);
+      expect(injected.length).toBeGreaterThan(basePrompt.length);
+      expect(injected.startsWith("# ORCHESTRATOR")).toBe(true);
     });
 
     it("should fallback to DEFAULT for unknown types", () => {
