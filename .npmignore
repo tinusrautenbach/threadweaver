@@ -1,0 +1,28 @@
+# Source and config
+src/
+tests/
+specs/
+scripts/
+
+# Build config
+tsconfig.json
+bun.lockb
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+
+# Docs
+docs/
+*.md
+
+# Spec system
+.specify/
+
+# ThreadWeaver runtime (generated at runtime)
+.threadweaver/
+threadweaver.config.json

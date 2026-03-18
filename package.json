@@ -1,0 +1,62 @@
+{
+  "name": "opencode-threadweaver",
+  "version": "0.1.0",
+  "description": "OpenCode plugin for swarm-native AI agent orchestration with ThreadWeaver",
+  "main": "./dist/plugin.js",
+  "type": "module",
+  "bin": {
+    "weave": "./dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/plugin.js",
+      "types": "./dist/plugin.d.ts"
+    },
+    "./cli": {
+      "import": "./dist/cli/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "opencode.json",
+    "docker-compose.yml"
+  ],
+  "scripts": {
+    "build": "bun build src/plugin.ts --outdir dist --target bun && bun build src/cli/index.ts --outdir dist/cli --target bun",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "lint": "eslint src/",
+    "format": "prettier --write src/"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "ai-agent",
+    "orchestrator",
+    "swarm",
+    "parallel-agents"
+  ],
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
+    "commander": "^12.1.0",
+    "hono": "^4.0.0",
+    "undici": "^6.19.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.1.0",
+    "@types/node": "^20.14.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "bun-types": "^1.1.0",
+    "eslint": "^9.5.0",
+    "prettier": "^3.3.0",
+    "typescript": "^5.5.0",
+    "typescript-eslint": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "@opencode-ai/plugin": ">=0.1.0"
+  }
+}

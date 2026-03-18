@@ -31,7 +31,16 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+### ThreadWeaver Principle Gates
+
+- [ ] **I. Daemon Law**: Does this feature require new CLI processes? If yes, MUST route through Docker HTTP workers.
+- [ ] **II. Mode Separation**: Does this feature work in both ORCHESTRATOR and WORKER modes? Verify mode-specific guards are present.
+- [ ] **III. Rsync & AST**: Does this feature modify files? If yes, MUST use AST patches. No Git worktrees allowed.
+- [ ] **IV. Dual-Track Memory**: Does this feature return execution data? MUST include compressed Episodic Summary + async vector DB writes.
+- [ ] **V. CLI-Agnostic Routing**: Does this feature invoke AI tools? MUST use IAgentAdapter pattern with config mapping.
+- [ ] **VI. Mutable DAG**: Does this feature involve task sequences? MUST support DAG structure and PIVOT_REQUIRED handling.
+- [ ] **VII. Test-First Discipline**: Does this feature include code changes? MUST have accompanying tests (unit, integration, contract).
+- [ ] **VIII. GitHub-Native**: Is this work tracked? MUST have GitHub Issue, PR workflow, and Actions CI configured.
 
 ## Project Structure
 

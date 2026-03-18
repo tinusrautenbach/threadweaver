@@ -8,15 +8,27 @@ description: "Task list template for feature implementation"
 **Input**: Design documents from `/specs/[###-feature-name]/`
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Tests**: Per Principle VII (Test-First Discipline), ALL features MUST include comprehensive tests. Tests are MANDATORY and must be written before implementation.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
-## Format: `[ID] [P?] [Story] Description`
+## Format: `[ID] [P?] [Story] [Category] Description`
 
 - **[P]**: Can run in parallel (different files, no dependencies)
 - **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
+- **[Category]**: ThreadWeaver task type for CLI routing (ANALYSIS, GENERATION, REFACTORING, VERIFICATION)
 - Include exact file paths in descriptions
+
+## ThreadWeaver Task Categories
+
+Per Principle V (CLI-Agnostic Routing), all tasks MUST be categorized for adapter routing:
+
+- **ANALYSIS**: Static analysis, code review, pattern detection, architecture review
+- **GENERATION**: Code creation, documentation generation, test generation, scaffolding
+- **REFACTORING**: Structural changes, migrations, cleanups, renames, moves
+- **VERIFICATION**: Testing, validation, compliance checks, linting, type checking
+
+When creating tasks, prepend the category tag: `[ANALYSIS]`, `[GENERATION]`, `[REFACTORING]`, or `[VERIFICATION]`
 
 ## Path Conventions
 
@@ -54,6 +66,21 @@ description: "Task list template for feature implementation"
 
 ---
 
+## Phase 1.5: GitHub Actions & CI Setup (MANDATORY per Principle VIII)
+
+**Purpose**: Configure GitHub-native CI/CD workflows before any code is written
+
+**⚠️ CRITICAL**: Per Principle VIII (GitHub-Native Development), all work must flow through GitHub
+
+- [ ] TXXX [VERIFICATION] Create `.github/workflows/ci.yml` with test, lint, and build jobs
+- [ ] TXXX [VERIFICATION] Configure branch protection rules for main (requires PR + passing checks)
+- [ ] TXXX [VERIFICATION] Create GitHub Issue template for this feature with acceptance criteria
+- [ ] TXXX [VERIFICATION] Set up code coverage reporting (e.g., codecov) in CI pipeline
+
+**Checkpoint**: GitHub workflows ready - all subsequent PRs will trigger CI
+
+---
+
 ## Phase 2: Foundational (Blocking Prerequisites)
 
 **Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
@@ -79,12 +106,14 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 1 (MANDATORY per Principle VII)
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] [VERIFICATION] Unit tests for [Entity1] in tests/unit/test_[entity1].py
+- [ ] T011 [P] [US1] [VERIFICATION] Unit tests for [Entity2] in tests/unit/test_[entity2].py
+- [ ] T012 [P] [US1] [VERIFICATION] Contract test for [endpoint] in tests/contract/test_[name].py
+- [ ] T013 [P] [US1] [VERIFICATION] Integration test for [user journey] in tests/integration/test_[name].py
 
 ### Implementation for User Story 1
 
@@ -105,10 +134,13 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 2 (MANDATORY per Principle VII)
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+
+- [ ] T018 [P] [US2] [VERIFICATION] Unit tests for [Entity] in tests/unit/test_[entity].py
+- [ ] T019 [P] [US2] [VERIFICATION] Contract test for [endpoint] in tests/contract/test_[name].py
+- [ ] T020 [P] [US2] [VERIFICATION] Integration test for [user journey] in tests/integration/test_[name].py
 
 ### Implementation for User Story 2
 
@@ -127,10 +159,13 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 3 (MANDATORY per Principle VII)
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+
+- [ ] T024 [P] [US3] [VERIFICATION] Unit tests for [Entity] in tests/unit/test_[entity].py
+- [ ] T025 [P] [US3] [VERIFICATION] Contract test for [endpoint] in tests/contract/test_[name].py
+- [ ] T026 [P] [US3] [VERIFICATION] Integration test for [user journey] in tests/integration/test_[name].py
 
 ### Implementation for User Story 3
 
@@ -153,7 +188,7 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX [P] Documentation updates in docs/
 - [ ] TXXX Code cleanup and refactoring
 - [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
+- [ ] TXXX [P] [VERIFICATION] Additional unit tests for edge cases in tests/unit/
 - [ ] TXXX Security hardening
 - [ ] TXXX Run quickstart.md validation
 
@@ -178,7 +213,7 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Within Each User Story
 
-- Tests (if included) MUST be written and FAIL before implementation
+- Tests (MANDATORY per Principle VII) MUST be written and FAIL before implementation
 - Models before services
 - Services before endpoints
 - Core implementation before integration

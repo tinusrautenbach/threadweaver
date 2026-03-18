@@ -75,6 +75,28 @@
 - What happens when [boundary condition]?
 - How does system handle [error scenario]?
 
+## Constitution Compliance *(mandatory for ThreadWeaver)*
+
+<!--
+  ACTION REQUIRED: Verify compliance with ThreadWeaver principles.
+  Each feature must explicitly address relevant principles.
+-->
+
+### Principle Alignment
+
+| Principle | Applicable | Compliance Strategy |
+|-----------|------------|---------------------|
+| I. Daemon Law | [ ] Yes [ ] No | [Docker worker routing strategy] |
+| II. Mode Separation | [ ] Yes [ ] No | [ORCHESTRATOR vs WORKER mode handling] |
+| III. Rsync & AST | [ ] Yes [ ] No | [File modification approach] |
+| IV. Dual-Track Memory | [ ] Yes [ ] No | [Episodic summary + vector DB strategy] |
+| V. CLI-Agnostic Routing | [ ] Yes [ ] No | [Task categorization + adapter config] |
+| VI. Mutable DAG | [ ] Yes [ ] No | [DAG structure + pivot handling] |
+| VII. Test-First Discipline | [ ] Yes [ ] No | [Test coverage plan: unit, integration, contract] |
+| VIII. GitHub-Native | [ ] Yes [ ] No | [Issue number, PR workflow, Actions CI plan] |
+
+**Non-Compliance Justification**: [If any principle marked No, explain why]
+
 ## Requirements *(mandatory)*
 
 <!--

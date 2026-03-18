@@ -1,0 +1,18 @@
+services:
+  worker:
+    image: oven/bun:latest
+    command: ["bun", "run", "/app/src/worker.ts"]
+    ports:
+      - "3000"
+    environment:
+      - WORKER_ID=${WORKER_ID:-unknown}
+    volumes:
+      - THREADWEAVER_PACKAGE:/app
+      - .:/workspace
+    working_dir: /app
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
