@@ -47,6 +47,57 @@ export interface ContextInjector {
   getContextContent(type: WorkerType): string;
 }
 
+export interface SpeckitTask {
+  id: string;
+  description: string;
+  is_parallel: boolean;
+  story_label?: string;
+  explicit_task_type?: string;
+  explicit_depends_on: string[];
+  is_completed: boolean;
+}
+
+export interface ParsedSpeckitFile {
+  tasks: SpeckitTask[];
+  metadata: {
+    title?: string;
+    total_tasks: number;
+    completed_tasks: number;
+  };
+  parse_errors: ParseError[];
+}
+
+export interface ParseError {
+  line_number: number;
+  raw_line: string;
+  error_message: string;
+}
+
+export interface ConvertedTask {
+  task_id: string;
+  task_type: TaskType;
+  depends_on: string[];
+  prompt: string;
+  target_files: string[];
+  read_only_context: string[];
+  validation_cmd: string | null;
+  adapter_kwargs: Record<string, unknown> & {
+    source: string;
+    speckit_id?: string;
+  };
+}
+
+export interface DAGValidationResult {
+  is_valid: boolean;
+  errors: DAGValidationError[];
+}
+
+export interface DAGValidationError {
+  code: "CYCLE_DETECTED" | "INVALID_REFERENCE" | "DUPLICATE_ID";
+  task_id: string;
+  message: string;
+}
+
 export type TaskStatus =
   | "PENDING"
   | "READY"
