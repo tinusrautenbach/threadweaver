@@ -29,10 +29,10 @@ npm test && npm run lint
 Bun 1.x / TypeScript 5.x: Follow standard conventions
 
 ## Recent Changes
+- 006-agent-routing-e2e: Added TypeScript 5.x with Bun runtime
 - 002-speckit-integration: Added TypeScript 5.x with Bun runtime + Markdown parser (remark/remark-parse), DAG validation library (toposort or custom), existing ThreadWeaver infrastructure
 
 - 004-orchestrator-context: Added TypeScript 5.x with Bun runtime + Markdown (context files), Docker (container distribution)
-- 003-worker-context-files: Added TypeScript 5.x with Bun runtime + Docker, Docker Compose, @anthropic-ai/sdk (OpenCode), Hono (HTTP server)
 
 
 <!-- MANUAL ADDITIONS START -->

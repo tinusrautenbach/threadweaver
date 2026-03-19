@@ -1,0 +1,546 @@
+{
+  "timestamp": "2026-03-18T18:58:45.426Z",
+  "total_tasks": 10,
+  "routing_passed": 10,
+  "model_passed": 10,
+  "context_passed": 10,
+  "quality_passed": 10,
+  "failed_count": 0,
+  "routing_accuracy": 100,
+  "model_accuracy": 100,
+  "context_accuracy": 100,
+  "quality_score": 100,
+  "overall_pass_rate": 100,
+  "total_execution_time_ms": 1,
+  "avg_task_execution_time_ms": 0,
+  "task_results": [
+    {
+      "task_id": "analysis-001",
+      "actual_adapter": "opencode",
+      "actual_model": "claude-3-5-sonnet",
+      "actual_context_file": "ANALYSIS.md",
+      "routing_correct": true,
+      "model_correct": true,
+      "context_correct": true,
+      "execution_time_ms": 0,
+      "raw_output": "## Analysis Findings\n\n### Architecture Overview\nThe codebase follows a modular structure...\n\n### Issues Found\n1. **Security**: Input validation missing in auth module\n2. **Performance**: Database query not optimized\n\n### Recommendations\n- Add input sanitization\n- Implement caching",
+      "output_sample": "## Analysis Findings\n\n### Architecture Overview\nThe codebase follows a modular structure...\n\n### Issues Found\n1. **Security**: Input validation missing in auth module\n2. **Performance**: Database query not optimized\n\n### Recommendations\n- Add input sanitization\n- Implement caching",
+      "quality_status": "pass",
+      "quality_details": {
+        "length_check": {
+          "passed": true,
+          "actual": 281,
+          "required": 200
+        },
+        "keyword_check": {
+          "passed": true,
+          "found": [
+            "analysis",
+            "findings",
+            "security",
+            "recommendations"
+          ],
+          "missing": []
+        },
+        "format_check": {
+          "passed": true,
+          "expected": "structured",
+          "detected": "structured"
+        }
+      },
+      "errors": [],
+      "episodic_summary": "Analyzed codebase and found 2 issues: missing input validation and unoptimized queries",
+      "token_usage": {
+        "input_tokens": 50,
+        "output_tokens": 71,
+        "total_tokens": 121
+      },
+      "cost": {
+        "input_cost": 0.00015,
+        "output_cost": 0.001065,
+        "total_cost": 0.001215,
+        "currency": "USD"
+      }
+    },
+    {
+      "task_id": "analysis-002",
+      "actual_adapter": "opencode",
+      "actual_model": "claude-3-5-sonnet",
+      "actual_context_file": "ANALYSIS.md",
+      "routing_correct": true,
+      "model_correct": true,
+      "context_correct": true,
+      "execution_time_ms": 0,
+      "raw_output": "## Database Analysis\n\n**Performance**: Query optimization needed\n**Optimization**: Add indexes for faster lookup\n**Query**: Complex joins causing slowdowns\n\n**Findings**:\n- Missing indexes on user_id column\n- N+1 query problem in user fetch",
+      "output_sample": "## Database Analysis\n\n**Performance**: Query optimization needed\n**Optimization**: Add indexes for faster lookup\n**Query**: Complex joins causing slowdowns\n\n**Findings**:\n- Missing indexes on user_id column\n- N+1 query problem in user fetch",
+      "quality_status": "pass",
+      "quality_details": {
+        "length_check": {
+          "passed": true,
+          "actual": 240,
+          "required": 150
+        },
+        "keyword_check": {
+          "passed": true,
+          "found": [
+            "performance",
+            "optimization",
+            "query"
+          ],
+          "missing": []
+        },
+        "format_check": {
+          "passed": true,
+          "expected": "structured",
+          "detected": "structured"
+        }
+      },
+      "errors": [],
+      "episodic_summary": "Database analysis complete: performance issues and optimization opportunities identified",
+      "token_usage": {
+        "input_tokens": 37,
+        "output_tokens": 60,
+        "total_tokens": 97
+      },
+      "cost": {
+        "input_cost": 0.000111,
+        "output_cost": 0.0009,
+        "total_cost": 0.001011,
+        "currency": "USD"
+      }
+    },
+    {
+      "task_id": "generation-001",
+      "actual_adapter": "opencode",
+      "actual_model": "claude-3-5-sonnet",
+      "actual_context_file": "GENERATION.md",
+      "routing_correct": true,
+      "model_correct": true,
+      "context_correct": true,
+      "execution_time_ms": 0,
+      "raw_output": "```typescript\nexport function validateEmail(email: string): boolean {\n  const regex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n  return regex.test(email);\n}\n```\n\nThis function validates email addresses using a regex pattern.",
+      "output_sample": "```typescript\nexport function validateEmail(email: string): boolean {\n  const regex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n  return regex.test(email);\n}\n```\n\nThis function validates email addresses using a regex pattern.",
+      "quality_status": "pass",
+      "quality_details": {
+        "length_check": {
+          "passed": true,
+          "actual": 213,
+          "required": 100
+        },
+        "keyword_check": {
+          "passed": true,
+          "found": [
+            "function",
+            "export",
+            "validate"
+          ],
+          "missing": []
+        },
+        "format_check": {
+          "passed": true,
+          "expected": "code",
+          "detected": "code"
+        }
+      },
+      "errors": [],
+      "episodic_summary": "Generated email validation function with regex pattern matching",
+      "ast_patch": "[{\"filePath\":\"src/utils/validation.ts\",\"changes\":[{\"type\":\"add\",\"content\":\"export function validateEmail(email: string): boolean {\\n  const regex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\\n  return regex.test(email);\\n}\"}]}]",
+      "token_usage": {
+        "input_tokens": 36,
+        "output_tokens": 54,
+        "total_tokens": 90
+      },
+      "cost": {
+        "input_cost": 0.000108,
+        "output_cost": 0.00081,
+        "total_cost": 0.000918,
+        "currency": "USD"
+      }
+    },
+    {
+      "task_id": "generation-002",
+      "actual_adapter": "opencode",
+      "actual_model": "claude-3-5-sonnet",
+      "actual_context_file": "GENERATION.md",
+      "routing_correct": true,
+      "model_correct": true,
+      "context_correct": true,
+      "execution_time_ms": 0,
+      "raw_output": "```typescript\nexport interface UserConfig {\n  name: string;\n  email: string;\n  preferences: {\n    theme: \"light\" | \"dark\";\n    notifications: boolean;\n  };\n}\n```",
+      "output_sample": "```typescript\nexport interface UserConfig {\n  name: string;\n  email: string;\n  preferences: {\n    theme: \"light\" | \"dark\";\n    notifications: boolean;\n  };\n}\n```",
+      "quality_status": "pass",
+      "quality_details": {
+        "length_check": {
+          "passed": true,
+          "actual": 161,
+          "required": 100
+        },
+        "keyword_check": {
+          "passed": true,
+          "found": [
+            "interface",
+            "export",
+            "User"
+          ],
+          "missing": []
+        },
+        "format_check": {
+          "passed": true,
+          "expected": "code",
+          "detected": "code"
+        }
+      },
+      "errors": [],
+      "episodic_summary": "Generated TypeScript interface for user configuration",
+      "ast_patch": "[{\"filePath\":\"src/types/user.ts\",\"changes\":[{\"type\":\"add\",\"content\":\"export interface UserConfig {\\n  name: string;\\n  email: string;\\n  preferences: {\\n    theme: \\\"light\\\" | \\\"dark\\\";\\n    notifications: boolean;\\n  };\\n}\"}]}]",
+      "token_usage": {
+        "input_tokens": 37,
+        "output_tokens": 41,
+        "total_tokens": 78
+      },
+      "cost": {
+        "input_cost": 0.000111,
+        "output_cost": 0.000615,
+        "total_cost": 0.000726,
+        "currency": "USD"
+      }
+    },
+    {
+      "task_id": "refactoring-001",
+      "actual_adapter": "opencode",
+      "actual_model": "claude-3-5-sonnet",
+      "actual_context_file": "REFACTORING.md",
+      "routing_correct": true,
+      "model_correct": true,
+      "context_correct": true,
+      "execution_time_ms": 0,
+      "raw_output": "Refactored authentication module:\n\n**Before**: Monolithic auth handler\n**After**: Separated into middleware, service, and controller layers\n\n**Changes**:\n1. Extracted auth middleware\n2. Created AuthService class\n3. Simplified controller logic",
+      "output_sample": "Refactored authentication module:\n\n**Before**: Monolithic auth handler\n**After**: Separated into middleware, service, and controller layers\n\n**Changes**:\n1. Extracted auth middleware\n2. Created AuthService class\n3. Simplified controller logic",
+      "quality_status": "pass",
+      "quality_details": {
+        "length_check": {
+          "passed": true,
+          "actual": 242,
+          "required": 150
+        },
+        "keyword_check": {
+          "passed": true,
+          "found": [
+            "refactor",
+            "extract",
+            "separate"
+          ],
+          "missing": []
+        },
+        "format_check": {
+          "passed": true,
+          "expected": "structured",
+          "detected": "structured"
+        }
+      },
+      "errors": [],
+      "episodic_summary": "Refactored auth module: extracted middleware, created service layer",
+      "ast_patch": "[{\"filePath\":\"src/auth/middleware.ts\",\"changes\":[{\"type\":\"add\",\"content\":\"export const authMiddleware = ...\"}]}]",
+      "token_usage": {
+        "input_tokens": 42,
+        "output_tokens": 61,
+        "total_tokens": 103
+      },
+      "cost": {
+        "input_cost": 0.000126,
+        "output_cost": 0.000915,
+        "total_cost": 0.001041,
+        "currency": "USD"
+      }
+    },
+    {
+      "task_id": "refactoring-002",
+      "actual_adapter": "opencode",
+      "actual_model": "claude-3-5-sonnet",
+      "actual_context_file": "REFACTORING.md",
+      "routing_correct": true,
+      "model_correct": true,
+      "context_correct": true,
+      "execution_time_ms": 0,
+      "raw_output": "Code cleanup completed:\n\n- Removed unused imports\n- Consolidated duplicate utilities\n- Renamed ambiguous variable names\n- Extracted magic numbers to constants",
+      "output_sample": "Code cleanup completed:\n\n- Removed unused imports\n- Consolidated duplicate utilities\n- Renamed ambiguous variable names\n- Extracted magic numbers to constants",
+      "quality_status": "pass",
+      "quality_details": {
+        "length_check": {
+          "passed": true,
+          "actual": 158,
+          "required": 100
+        },
+        "keyword_check": {
+          "passed": true,
+          "found": [
+            "cleanup",
+            "remove",
+            "consolidate"
+          ],
+          "missing": []
+        },
+        "format_check": {
+          "passed": true,
+          "expected": "structured",
+          "detected": "structured"
+        }
+      },
+      "errors": [],
+      "episodic_summary": "Cleanup: removed unused code, consolidated utilities, improved naming",
+      "ast_patch": "[{\"filePath\":\"src/utils/helpers.ts\",\"changes\":[{\"type\":\"modify\",\"content\":\"...\"}]}]",
+      "token_usage": {
+        "input_tokens": 40,
+        "output_tokens": 40,
+        "total_tokens": 80
+      },
+      "cost": {
+        "input_cost": 0.00012,
+        "output_cost": 0.0006,
+        "total_cost": 0.00072,
+        "currency": "USD"
+      }
+    },
+    {
+      "task_id": "verification-001",
+      "actual_adapter": "opencode",
+      "actual_model": "claude-3-haiku",
+      "actual_context_file": "VERIFICATION.md",
+      "routing_correct": true,
+      "model_correct": true,
+      "context_correct": true,
+      "execution_time_ms": 0,
+      "raw_output": "## Database Verification Summary\n\n**PASS**: Connection handling test\n**PASS**: Transaction management test\n**PASS**: Error recovery test\n**FAIL**: Performance test (150ms > 100ms limit)\n\n**Verification Notes**: Optimize database query for better performance",
+      "output_sample": "## Database Verification Summary\n\n**PASS**: Connection handling test\n**PASS**: Transaction management test\n**PASS**: Error recovery test\n**FAIL**: Performance test (150ms > 100ms limit)\n\n**Verification Notes**: Optimize database query for better performance",
+      "quality_status": "pass",
+      "quality_details": {
+        "length_check": {
+          "passed": true,
+          "actual": 257,
+          "required": 100
+        },
+        "keyword_check": {
+          "passed": true,
+          "found": [
+            "PASS",
+            "FAIL",
+            "test",
+            "verification"
+          ],
+          "missing": []
+        },
+        "format_check": {
+          "passed": true,
+          "expected": "pass_fail",
+          "detected": "pass_fail"
+        }
+      },
+      "errors": [],
+      "episodic_summary": "Database verification: 3/4 tests passed. Performance issue detected",
+      "token_usage": {
+        "input_tokens": 40,
+        "output_tokens": 65,
+        "total_tokens": 105
+      },
+      "cost": {
+        "input_cost": 0.00001,
+        "output_cost": 0.000081,
+        "total_cost": 0.000091,
+        "currency": "USD"
+      }
+    },
+    {
+      "task_id": "verification-002",
+      "actual_adapter": "opencode",
+      "actual_model": "claude-3-haiku",
+      "actual_context_file": "VERIFICATION.md",
+      "routing_correct": true,
+      "model_correct": true,
+      "context_correct": true,
+      "execution_time_ms": 0,
+      "raw_output": "## Database Test Verification Results\n\n**PASS**: Authentication Tests (5/5 passed)\n**PASS**: API Integration (8/8 passed)\n**FAIL**: Database Edge Cases (2/4 passed)\n\n**Verification Complete**:\n- Total database test cases executed: 17\n- Passed: 13, Failed: 4",
+      "output_sample": "## Database Test Verification Results\n\n**PASS**: Authentication Tests (5/5 passed)\n**PASS**: API Integration (8/8 passed)\n**FAIL**: Database Edge Cases (2/4 passed)\n\n**Verification Complete**:\n- Total database test cases executed: 17\n- Passed: 13, Failed: 4",
+      "quality_status": "pass",
+      "quality_details": {
+        "length_check": {
+          "passed": true,
+          "actual": 257,
+          "required": 100
+        },
+        "keyword_check": {
+          "passed": true,
+          "found": [
+            "PASS",
+            "FAIL",
+            "database",
+            "verification"
+          ],
+          "missing": []
+        },
+        "format_check": {
+          "passed": true,
+          "expected": "pass_fail",
+          "detected": "pass_fail"
+        }
+      },
+      "errors": [],
+      "episodic_summary": "Database test verification complete: 13/17 passed",
+      "token_usage": {
+        "input_tokens": 38,
+        "output_tokens": 65,
+        "total_tokens": 103
+      },
+      "cost": {
+        "input_cost": 0.00001,
+        "output_cost": 0.000081,
+        "total_cost": 0.000091,
+        "currency": "USD"
+      }
+    },
+    {
+      "task_id": "orchestrator-001",
+      "actual_adapter": "opencode",
+      "actual_model": "claude-3-5-sonnet",
+      "actual_context_file": "ORCHESTRATOR.md",
+      "routing_correct": true,
+      "model_correct": true,
+      "context_correct": true,
+      "execution_time_ms": 0,
+      "raw_output": "## Workflow Plan\n\n**Task DAG**:\n1. `analyze-code` → no dependencies\n2. `refactor-issues` → depends_on [analyze-code]\n3. `verify-changes` → depends_on [refactor-issues]\n4. `generate-docs` → depends_on [verify-changes]\n\n**Execution Strategy**: Sequential with validation gates",
+      "output_sample": "## Workflow Plan\n\n**Task DAG**:\n1. `analyze-code` → no dependencies\n2. `refactor-issues` → depends_on [analyze-code]\n3. `verify-changes` → depends_on [refactor-issues]\n4. `generate-docs` → depends_on [verify-changes]\n\n**Execution Strategy**: Sequential with validation gates",
+      "quality_status": "pass",
+      "quality_details": {
+        "length_check": {
+          "passed": true,
+          "actual": 274,
+          "required": 150
+        },
+        "keyword_check": {
+          "passed": true,
+          "found": [
+            "workflow",
+            "DAG",
+            "depends_on",
+            "task"
+          ],
+          "missing": []
+        },
+        "format_check": {
+          "passed": true,
+          "expected": "dag",
+          "detected": "dag"
+        }
+      },
+      "errors": [],
+      "episodic_summary": "Created workflow DAG: analyze → refactor → verify → document",
+      "token_usage": {
+        "input_tokens": 43,
+        "output_tokens": 69,
+        "total_tokens": 112
+      },
+      "cost": {
+        "input_cost": 0.000129,
+        "output_cost": 0.001035,
+        "total_cost": 0.001164,
+        "currency": "USD"
+      }
+    },
+    {
+      "task_id": "orchestrator-002",
+      "actual_adapter": "opencode",
+      "actual_model": "claude-3-5-sonnet",
+      "actual_context_file": "ORCHESTRATOR.md",
+      "routing_correct": true,
+      "model_correct": true,
+      "context_correct": true,
+      "execution_time_ms": 0,
+      "raw_output": "## Routing Decision\n\n**Task**: optimize-queries\n**Worker**: REFACTORING\n\n**Routing**: opencode adapter (claude-3-5-sonnet)\n**Model**: claude-3-5-sonnet\n**Context**: REFACTORING.md\n\n**Workflow**: This task will be routed to the refactoring worker for execution",
+      "output_sample": "## Routing Decision\n\n**Task**: optimize-queries\n**Worker**: REFACTORING\n\n**Routing**: opencode adapter (claude-3-5-sonnet)\n**Model**: claude-3-5-sonnet\n**Context**: REFACTORING.md\n\n**Workflow**: This task will be routed to the refactoring worker for execution",
+      "quality_status": "pass",
+      "quality_details": {
+        "length_check": {
+          "passed": true,
+          "actual": 259,
+          "required": 100
+        },
+        "keyword_check": {
+          "passed": true,
+          "found": [
+            "routing",
+            "adapter",
+            "worker",
+            "model"
+          ],
+          "missing": []
+        },
+        "format_check": {
+          "passed": true,
+          "expected": "structured",
+          "detected": "structured"
+        }
+      },
+      "errors": [],
+      "episodic_summary": "Routed optimization task to refactoring worker with context",
+      "token_usage": {
+        "input_tokens": 43,
+        "output_tokens": 65,
+        "total_tokens": 108
+      },
+      "cost": {
+        "input_cost": 0.000129,
+        "output_cost": 0.000975,
+        "total_cost": 0.001104,
+        "currency": "USD"
+      }
+    }
+  ],
+  "failure_summary": {
+    "routing_failures": [],
+    "model_failures": [],
+    "context_failures": [],
+    "quality_failures": []
+  },
+  "environment": {
+    "mode": "mock",
+    "node_version": "v24.3.0",
+    "docker_available": false
+  },
+  "summary": "Agent Routing E2E Test Results\n\n10/10 tasks executed\n✓ Routing: 10/10\n✓ Model Selection: 10/10\n✓ Quality: 10/10\n\nOverall: 100% pass rate",
+  "total_token_usage": {
+    "input_tokens": 406,
+    "output_tokens": 591,
+    "total_tokens": 997
+  },
+  "total_cost": {
+    "input_cost": 0.0010040000000000001,
+    "output_cost": 0.007077,
+    "total_cost": 0.008081,
+    "currency": "USD"
+  },
+  "cost_breakdown": {
+    "claude-3-5-sonnet": {
+      "input_cost": 0.000984,
+      "output_cost": 0.006914999999999999,
+      "total_cost": 0.007899,
+      "currency": "USD"
+    },
+    "claude-3-haiku": {
+      "input_cost": 0.00002,
+      "output_cost": 0.000162,
+      "total_cost": 0.000182,
+      "currency": "USD"
+    }
+  },
+  "token_breakdown": {
+    "claude-3-5-sonnet": {
+      "input_tokens": 328,
+      "output_tokens": 461,
+      "total_tokens": 789
+    },
+    "claude-3-haiku": {
+      "input_tokens": 78,
+      "output_tokens": 130,
+      "total_tokens": 208
+    }
+  }
+}

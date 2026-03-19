@@ -27,6 +27,11 @@
       "task_type": "VERIFICATION",
       "adapter": "opencode",
       "model": "claude-3-haiku"
+    },
+    {
+      "task_type": "ORCHESTRATOR",
+      "adapter": "opencode",
+      "model": "claude-3-5-sonnet"
     }
   ],
   "workspace_path": "/home/tr/dev/skwirel/threadweaver",
