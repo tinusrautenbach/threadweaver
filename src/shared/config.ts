@@ -89,6 +89,7 @@ export function validateConfig(config: ThreadWeaverConfig): string[] {
       "GENERATION",
       "REFACTORING",
       "VERIFICATION",
+      "ORCHESTRATOR",
     ];
     for (const entry of config.routing_matrix) {
       if (!validTypes.includes(entry.task_type)) {

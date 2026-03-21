@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ThreadWeaver - AI Agent Orchestration</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #6366f1;
+        --primary-dark: #4f46e5;
+        --secondary: #ec4899;
+        --dark: #0f172a;
+        --gray: #64748b;
+        --light: #f8fafc;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.6;
+        color: var(--dark);
+        background: var(--light);
+      }
+
+      /* Hero */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(135deg, var(--dark) 0%, #1e1b4b 100%);
+        color: white;
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero p {
+        font-size: 1.5rem;
+        color: #cbd5e1;
+        max-width: 600px;
+        margin-bottom: 2rem;
+      }
+
+      .cta {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .btn {
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /* Features */
+      .features {
+        padding: 6rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .feature-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .feature-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .feature-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .feature-card p {
+        color: var(--gray);
+      }
+
+      /* Testimonials */
+      .testimonials {
+        background: white;
+        padding: 6rem 2rem;
+      }
+
+      .testimonials-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .testimonial-card {
+        background: var(--light);
+        padding: 2rem;
+        border-radius: 16px;
+        border-left: 4px solid var(--primary);
+      }
+
+      .testimonial-text {
+        font-size: 1.1rem;
+        font-style: italic;
+        margin-bottom: 1rem;
+      }
+
+      .testimonial-author {
+        font-weight: 600;
+      }
+
+      /* Pricing */
+      .pricing {
+        padding: 6rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .pricing-card {
+        background: white;
+        border-radius: 16px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        border: 2px solid transparent;
+      }
+
+      .pricing-card.featured {
+        border-color: var(--primary);
+        transform: scale(1.05);
+      }
+
+      .pricing-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .price {
+        font-size: 3rem;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 1rem;
+      }
+
+      .price span {
+        font-size: 1rem;
+        color: var(--gray);
+        font-weight: 400;
+      }
+
+      .pricing-features {
+        list-style: none;
+        margin: 1.5rem 0;
+        text-align: left;
+      }
+
+      .pricing-features li {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #eee;
+      }
+
+      .pricing-features li::before {
+        content: "✓";
+        color: var(--primary);
+        margin-right: 0.5rem;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--dark);
+        color: white;
+        padding: 4rem 2rem 2rem;
+      }
+
+      .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 3rem;
+      }
+
+      .footer-section h4 {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section a {
+        color: #cbd5e1;
+        text-decoration: none;
+        display: block;
+        padding: 0.3rem 0;
+        transition: color 0.2s;
+      }
+
+      .footer-section a:hover {
+        color: var(--primary);
+      }
+
+      .footer-bottom {
+        max-width: 1200px;
+        margin: 3rem auto 0;
+        padding-top: 2rem;
+        border-top: 1px solid #334155;
+        text-align: center;
+        color: #64748b;
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+        .hero p {
+          font-size: 1.1rem;
+        }
+        .cta {
+          flex-direction: column;
+        }
+        .pricing-card.featured {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hero -->
+    <section class="hero">
+      <h1>ThreadWeaver</h1>
+      <p>
+        Swarm-native, zero-latency AI agent orchestration. Deploy parallel
+        workers in seconds, scale infinitely.
+      </p>
+      <div class="cta">
+        <a href="#pricing" class="btn btn-primary">Get Started</a>
+        <a href="#features" class="btn btn-secondary">Learn More</a>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+      <h2 class="section-title">Why ThreadWeaver?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Zero-Latency Execution</h3>
+          <p>
+            No queue delays. Workers are always warm and ready to execute tasks
+            instantly.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔀</div>
+          <h3>DAG-Based Routing</h3>
+          <p>
+            Define task dependencies and let the orchestrator handle parallel
+            execution optimally.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🐳</div>
+          <h3>Docker-Native</h3>
+          <p>
+            Spin up 5+ parallel AI agents as Docker containers with a single
+            command.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Multi-Adapter Support</h3>
+          <p>
+            Route tasks to OpenCode, Aider, or any CLI adapter based on task
+            type.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔄</div>
+          <h3>Automatic Recovery</h3>
+          <p>
+            PIVOT handling automatically replans when environment conflicts
+            occur.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Cost Tracking</h3>
+          <p>
+            Built-in token usage and cost reporting for every task execution.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+      <div class="testimonials-inner">
+        <h2 class="section-title">What Developers Say</h2>
+        <div class="testimonial-grid">
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              "ThreadWeaver cut our CI time in half by parallelizing our test
+              suite across multiple agents."
+            </p>
+            <p class="testimonial-author">— Sarah K., Platform Engineer</p>
+          </div>
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              "The DAG-based routing is genius. I define dependencies once, and
+              the swarm handles the rest."
+            </p>
+            <p class="testimonial-author">— Marcus T., ML Ops Lead</p>
+          </div>
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              "Finally, a tool that makes multi-agent orchestration actually
+              simple."
+            </p>
+            <p class="testimonial-author">— Elena R., Senior Developer</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+      <h2 class="section-title">Simple Pricing</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Hobby</h3>
+          <div class="price">$0<span>/mo</span></div>
+          <ul class="pricing-features">
+            <li>3 workers</li>
+            <li>100 tasks/month</li>
+            <li>Community support</li>
+          </ul>
+          <a href="#" class="btn btn-secondary">Start Free</a>
+        </div>
+        <div class="pricing-card featured">
+          <h3>Pro</h3>
+          <div class="price">$29<span>/mo</span></div>
+          <ul class="pricing-features">
+            <li>10 workers</li>
+            <li>Unlimited tasks</li>
+            <li>Priority support</li>
+            <li>Cost analytics</li>
+          </ul>
+          <a href="#" class="btn btn-primary">Get Pro</a>
+        </div>
+        <div class="pricing-card">
+          <h3>Enterprise</h3>
+          <div class="price">$99<span>/mo</span></div>
+          <ul class="pricing-features">
+            <li>Unlimited workers</li>
+            <li>Custom adapters</li>
+            <li>Dedicated support</li>
+            <li>SLA guarantee</li>
+          </ul>
+          <a href="#" class="btn btn-secondary">Contact Sales</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-section">
+          <h4>ThreadWeaver</h4>
+          <p style="color: #94a3b8">
+            Swarm-native AI agent orchestration for modern development teams.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#">Documentation</a>
+          <a href="#">Changelog</a>
+        </div>
+        <div class="footer-section">
+          <h4>Community</h4>
+          <a href="#">GitHub</a>
+          <a href="#">Discord</a>
+          <a href="#">Twitter</a>
+          <a href="#">Blog</a>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <a href="#">Documentation</a>
+          <a href="#">API Reference</a>
+          <a href="#">Status</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 ThreadWeaver. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

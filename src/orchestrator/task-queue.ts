@@ -2,6 +2,7 @@ import type { Task, TaskResult } from "../shared/types.js";
 import type { RoutingMatrixEntry } from "../shared/types.js";
 import { DockerManager } from "./docker-manager.js";
 import { OpenCodeAdapter } from "../adapters/opencode.js";
+import { applyUnifiedDiff } from "../shared/patch.js";
 
 export interface TaskQueueOptions {
   dockerManager: DockerManager;
@@ -194,11 +195,6 @@ export class TaskQueue {
     this.dockerManager.updateWorkerStatus(idleWorker.container_id, "BUSY");
 
     try {
-      await this.dockerManager.syncWorkspaceToWorker(
-        idleWorker.container_id,
-        this.workspacePath,
-      );
-
       const routingEntry = this.routingMatrix.find(
         (r) => r.task_type === task.type,
       );
@@ -223,7 +219,13 @@ export class TaskQueue {
       );
 
       const rawResult = await response.json();
-      return this.adapter.parseApiResponse(rawResult);
+      const result = this.adapter.parseApiResponse(rawResult);
+
+      if (result.ast_patch && result.execution_state === "RESOLVED") {
+        await this.applyTaskPatch(result.ast_patch, task.id);
+      }
+
+      return result;
     } catch (error) {
       return {
         execution_state: "FAILED_TERMINAL",
@@ -234,6 +236,27 @@ export class TaskQueue {
       };
     } finally {
       this.dockerManager.updateWorkerStatus(idleWorker.container_id, "IDLE");
+    }
+  }
+
+  private async applyTaskPatch(patch: string, taskId: string): Promise<void> {
+    if (!patch || patch.trim() === "") {
+      return;
+    }
+
+    try {
+      const patchResult = await applyUnifiedDiff(patch, this.workspacePath);
+      if (patchResult.success) {
+        console.log(
+          `[TaskQueue] Task ${taskId}: Applied patch - ${patchResult.filesModified} files modified, ${patchResult.filesCreated} created`,
+        );
+      } else {
+        console.warn(
+          `[TaskQueue] Task ${taskId}: Patch had errors: ${patchResult.errors.join(", ")}`,
+        );
+      }
+    } catch (err) {
+      console.error(`[TaskQueue] Task ${taskId}: Failed to apply patch:`, err);
     }
   }
 

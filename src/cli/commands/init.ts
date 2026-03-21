@@ -1,7 +1,7 @@
 import { ConfigManager } from "../../orchestrator/config-manager.js";
 import { DockerManager } from "../../orchestrator/docker-manager.js";
 import { dirname, join } from "path";
-import { realpathSync } from "fs";
+import { realpathSync, existsSync } from "fs";
 
 interface InitOptions {
   workers?: string;
@@ -32,6 +32,22 @@ async function copyComposeFile(workspacePath: string): Promise<void> {
   await Bun.write(targetPath, adjustedContent);
 }
 
+async function copyWorkerFiles(workspacePath: string): Promise<void> {
+  const packageRoot = getPackageRoot();
+  const sourceDir = join(packageRoot, "docker");
+  const targetDir = join(workspacePath);
+
+  for (const file of ["server.ts", "Dockerfile.worker"]) {
+    const sourcePath = join(sourceDir, file);
+    const targetPath = join(targetDir, file);
+    if (existsSync(sourcePath)) {
+      const content = await Bun.file(sourcePath).text();
+      await Bun.write(targetPath, content);
+      console.log(`  Copied ${file} to workspace`);
+    }
+  }
+}
+
 export async function initCommand(options: InitOptions): Promise<void> {
   const workspacePath = process.cwd();
   const workerCount = parseInt(options.workers || "5", 10);
@@ -54,6 +70,9 @@ export async function initCommand(options: InitOptions): Promise<void> {
 
   console.log("\nDeploying docker-compose.yml...");
   await copyComposeFile(workspacePath);
+
+  console.log("\nCopying worker files...");
+  await copyWorkerFiles(workspacePath);
 
   const dockerManager = new DockerManager({
     projectSlug: config.project_slug,

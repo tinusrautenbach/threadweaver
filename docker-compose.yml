@@ -1,14 +1,14 @@
 services:
   worker:
     image: oven/bun:latest
-    command: ["bun", "run", "/app/src/worker.ts"]
+    command: ["bun", "run", "/app/server.ts"]
     ports:
       - "3000"
     environment:
       - WORKER_ID=${WORKER_ID:-unknown}
+      - WORKSPACE_PATH=/app
     volumes:
-      - THREADWEAVER_PACKAGE:/app
-      - .:/workspace
+      - /home/tr/dev/skwirel/threadweaver:/app
     working_dir: /app
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3000/health"]

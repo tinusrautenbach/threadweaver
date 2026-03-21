@@ -1,0 +1,32 @@
+[
+  {
+    "task_id": "plan-landing",
+    "task_type": "ANALYSIS",
+    "depends_on": [],
+    "prompt": "Create a plan for a modern landing page with hero section, features grid, pricing, and contact form. Save to SPEC.md",
+    "target_files": [],
+    "read_only_context": [],
+    "validation_cmd": null,
+    "adapter_kwargs": {}
+  },
+  {
+    "task_id": "build-html",
+    "task_type": "GENERATION",
+    "depends_on": ["plan-landing"],
+    "prompt": "Build the landing page based on SPEC.md. Create index.html with modern CSS. Include: hero with CTA, features section, testimonials, pricing cards, footer with links. Make it responsive and visually impressive.",
+    "target_files": [],
+    "read_only_context": ["SPEC.md"],
+    "validation_cmd": null,
+    "adapter_kwargs": {}
+  },
+  {
+    "task_id": "verify",
+    "task_type": "VERIFICATION",
+    "depends_on": ["build-html"],
+    "prompt": "Verify index.html exists, has valid HTML structure, responsive CSS, and all sections (hero, features, pricing, footer). Check for broken links or missing elements.",
+    "target_files": ["index.html"],
+    "read_only_context": [],
+    "validation_cmd": null,
+    "adapter_kwargs": {}
+  }
+]
